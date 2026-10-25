@@ -77,6 +77,9 @@ async def test_owner_cookie_session_requires_csrf_and_can_be_revoked(tmp_path):
         assert page.status == 200
         page_text = await page.text()
         assert "data-navigation" in page_text
+        assert 'href="#owner-main"' in page_text
+        assert "data-mobile-menu" in page_text
+        assert 'name="theme-color"' in page_text
         assert page_text.count('autocomplete="one-time-code"') == 1
         owner_js = await client.get("/owner/assets/owner.js")
         assert owner_js.status == 200
@@ -85,6 +88,9 @@ async def test_owner_cookie_session_requires_csrf_and_can_be_revoked(tmp_path):
         assert 'querySelector("[data-totp]")' in owner_js_text
         assert "totpCode" in owner_js_text
         assert "postOwnerAction" in owner_js_text
+        assert "renderTimeSeriesChart" in owner_js_text
+        assert "createElementNS" in owner_js_text
+        assert "◫" not in owner_js_text
         for path in (
             "/api/v1/owner/bot/statistics",
             "/api/v1/owner/sheets/status",
@@ -95,9 +101,20 @@ async def test_owner_cookie_session_requires_csrf_and_can_be_revoked(tmp_path):
             assert path in owner_js_text
         owner_css = await client.get("/owner/assets/owner.css")
         assert owner_css.status == 200
-        assert "@media (max-width: 720px)" in await owner_css.text()
+        owner_css_text = await owner_css.text()
+        assert "@media (max-width: 720px)" in owner_css_text
+        assert "env(safe-area-inset-bottom)" in owner_css_text
+        assert "prefers-reduced-motion: reduce" in owner_css_text
+        assert "linear-gradient" not in owner_css_text
+        owner_icons = await client.get("/owner/assets/owner-icons.svg")
+        assert owner_icons.status == 200
+        owner_icons_text = await owner_icons.text()
+        assert 'symbol id="overview"' in owner_icons_text
+        assert 'symbol id="menu"' in owner_icons_text
         denied_asset = await client.get("/owner/assets/../../app.py")
         assert denied_asset.status == 404
+        unauthorized_overview = await client.get("/api/v1/owner/overview")
+        assert unauthorized_overview.status == 401
         login = await client.post("/api/v1/auth/telegram", json={"initData": signed_data(now), "totpCode": totp_code(now)})
         assert login.status == 200
         assert "HttpOnly" in login.headers["Set-Cookie"]
@@ -126,6 +143,14 @@ async def test_owner_cookie_session_requires_csrf_and_can_be_revoked(tmp_path):
         metrics_data = (await metrics.json())["data"]
         assert metrics_data["sampled_requests"] >= 1
         assert "telegram_id" not in metrics_data
+        assert len(metrics_data["time_series"]) == 12
+        assert all({"started_at", "requests", "errors"} <= item.keys() for item in metrics_data["time_series"])
+        assert sum(item["requests"] for item in metrics_data["time_series"]) >= 1
+        assert sum(item["errors"] for item in metrics_data["time_series"]) >= 1
+        assert all(
+            right["started_at"] - left["started_at"] == 300
+            for left, right in zip(metrics_data["time_series"], metrics_data["time_series"][1:])
+        )
         database = await client.get("/api/v1/owner/database/status", headers={"Cookie": cookie_header})
         assert database.status == 200
         assert (await database.json())["data"]["status"] == "AVAILABLE"

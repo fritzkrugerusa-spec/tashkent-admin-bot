@@ -29,7 +29,60 @@ logger = logging.getLogger(__name__)
 REQUEST_ID_KEY = web.RequestKey("request_id", str)
 OWNER_ID_KEY = web.RequestKey("owner_id", int)
 OWNER_STATIC_ROOT = Path(__file__).resolve().parents[1] / "miniapp" / "static"
-OWNER_PAGE = """<!doctype html><html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"color-scheme\" content=\"dark\"><title>TASHKENT ADMIN — Owner Control Center</title><link rel=\"stylesheet\" href=\"/owner/assets/owner.css\"><script src=\"https://telegram.org/js/telegram-web-app.js\" defer></script><script type=\"module\" src=\"/owner/assets/owner.js\"></script></head><body><main class=\"owner-shell\"><aside class=\"sidebar\"><a class=\"brand\" href=\"/owner\"><span class=\"brand-mark\">TA</span><span>TASHKENT ADMIN<small>OWNER CONTROL CENTER</small></span></a><nav aria-label=\"Разделы панели\" data-navigation></nav><div class=\"side-footer\"><span class=\"status-dot\"></span> Защищённая панель</div></aside><section class=\"workspace\"><header class=\"topbar\"><div><p class=\"eyebrow\">CONTROL CENTER</p><h1 data-heading>Обзор системы</h1></div><div class=\"top-actions\"><span data-last-updated>Данные ещё не загружены</span><button type=\"button\" data-refresh hidden>Обновить</button><button type=\"button\" data-login>Войти через Telegram</button><button type=\"button\" data-logout hidden>Выйти</button></div></header><p data-status class=\"notice\" role=\"status\" aria-live=\"polite\">Панель доступна только владельцу. Подтвердите вход.</p><div class=\"mfa-prompt\" data-mfa-prompt><label for=\"owner-totp\">Одноразовый код MFA</label><input class=\"mfa-input\" id=\"owner-totp\" data-totp type=\"text\" inputmode=\"numeric\" autocomplete=\"one-time-code\" pattern=\"[0-9]{6}\" maxlength=\"6\" aria-describedby=\"mfa-help\"><span id=\"mfa-help\">Введите код из приложения-аутентификатора.</span></div><div data-view hidden></div></section></main></body></html>"""
+OWNER_PAGE = """<!doctype html>
+<html lang=\"ru\">
+<head>
+  <meta charset=\"utf-8\">
+  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">
+  <meta name=\"color-scheme\" content=\"dark\">
+  <meta name=\"theme-color\" content=\"#141412\">
+  <title>TASHKENT ADMIN — Owner Control Center</title>
+  <link rel=\"stylesheet\" href=\"/owner/assets/owner.css\">
+  <script src=\"https://telegram.org/js/telegram-web-app.js\" defer></script>
+  <script type=\"module\" src=\"/owner/assets/owner.js\"></script>
+</head>
+<body>
+  <a class=\"skip-link\" href=\"#owner-main\">Перейти к содержимому</a>
+  <div class=\"owner-shell\">
+    <button class=\"drawer-backdrop\" type=\"button\" data-drawer-backdrop aria-label=\"Закрыть меню\" hidden></button>
+    <aside class=\"sidebar\" data-sidebar aria-label=\"Навигация владельца\">
+      <a class=\"brand\" href=\"#overview\" aria-label=\"TASHKENT ADMIN — обзор\">
+        <span class=\"brand-mark\" aria-hidden=\"true\"><svg><use href=\"/owner/assets/owner-icons.svg#shield\"></use></svg></span>
+        <span>TASHKENT ADMIN<small>OWNER CONTROL CENTER</small></span>
+      </a>
+      <nav aria-label=\"Разделы панели\" data-navigation></nav>
+      <div class=\"side-footer\"><span class=\"status-dot\" aria-hidden=\"true\"></span> Защищённая сессия</div>
+    </aside>
+    <main class=\"workspace\" id=\"owner-main\" tabindex=\"-1\">
+      <header class=\"topbar\">
+        <button class=\"icon-button mobile-menu\" type=\"button\" data-mobile-menu aria-label=\"Открыть меню\" aria-expanded=\"false\">
+          <svg aria-hidden=\"true\"><use href=\"/owner/assets/owner-icons.svg#menu\"></use></svg>
+        </button>
+        <div class=\"heading-group\"><p class=\"eyebrow\">CONTROL CENTER</p><h1 data-heading>Обзор системы</h1></div>
+        <div class=\"top-actions\">
+          <span data-last-updated>Данные ещё не загружены</span>
+          <button class=\"secondary-button\" type=\"button\" data-refresh hidden>
+            <svg aria-hidden=\"true\"><use href=\"/owner/assets/owner-icons.svg#refresh\"></use></svg><span>Обновить</span>
+          </button>
+          <button class=\"primary-button\" type=\"button\" data-login>
+            <svg aria-hidden=\"true\"><use href=\"/owner/assets/owner-icons.svg#login\"></use></svg><span>Войти</span>
+          </button>
+          <button class=\"secondary-button\" type=\"button\" data-logout hidden>
+            <svg aria-hidden=\"true\"><use href=\"/owner/assets/owner-icons.svg#logout\"></use></svg><span>Выйти</span>
+          </button>
+        </div>
+      </header>
+      <p data-status class=\"notice\" role=\"status\" aria-live=\"polite\">Панель доступна только владельцу. Подтвердите вход.</p>
+      <section class=\"auth-panel\" data-mfa-prompt aria-labelledby=\"mfa-title\">
+        <div class=\"auth-icon\" aria-hidden=\"true\"><svg><use href=\"/owner/assets/owner-icons.svg#shield\"></use></svg></div>
+        <div class=\"auth-copy\"><h2 id=\"mfa-title\">Защищённый вход</h2><p id=\"mfa-help\">Введите текущий 6-значный код из приложения-аутентификатора.</p></div>
+        <label class=\"mfa-field\" for=\"owner-totp\"><span>Одноразовый код MFA</span><input class=\"mfa-input\" id=\"owner-totp\" name=\"owner-totp\" data-totp type=\"text\" inputmode=\"numeric\" autocomplete=\"one-time-code\" pattern=\"[0-9]{6}\" maxlength=\"6\" spellcheck=\"false\" aria-describedby=\"mfa-help\"></label>
+      </section>
+      <div class=\"dashboard-view\" data-view hidden aria-live=\"polite\"></div>
+    </main>
+  </div>
+</body>
+</html>"""
 
 
 OPENAPI: dict[str, Any] = {
@@ -1223,6 +1276,19 @@ def register_v1_routes(
             by_code[str(status)] = by_code.get(str(status), 0) + 1
             route_counts = by_route.setdefault(route, {})
             route_counts[status_group] = route_counts.get(status_group, 0) + 1
+        bucket_seconds = 300
+        latest_bucket = int(now // bucket_seconds) * bucket_seconds
+        first_bucket = latest_bucket - bucket_seconds * 11
+        time_series = [
+            {"started_at": first_bucket + bucket_seconds * index, "requests": 0, "errors": 0}
+            for index in range(12)
+        ]
+        for timestamp, _duration, _route, status in sample_window:
+            bucket_index = int((timestamp - first_bucket) // bucket_seconds)
+            if 0 <= bucket_index < len(time_series):
+                time_series[bucket_index]["requests"] += 1
+                if status >= 400:
+                    time_series[bucket_index]["errors"] += 1
         return web.json_response({"data": {
             "window_seconds": 3600,
             "sampled_requests": total,
@@ -1234,6 +1300,7 @@ def register_v1_routes(
             "status_groups": by_status,
             "status_codes": by_code,
             "routes": by_route,
+            "time_series": time_series,
             "process_uptime_seconds": max(0, int(now - process_started_at)),
             "scope": "current process; bounded in-memory sample; resets on restart",
         }})
@@ -1309,7 +1376,7 @@ def register_v1_routes(
 
     async def owner_asset(request: web.Request) -> web.Response:
         asset = request.match_info["asset"]
-        if not settings.enable_owner_dashboard or asset not in {"owner.js", "owner.css"}:
+        if not settings.enable_owner_dashboard or asset not in {"owner.js", "owner.css", "owner-icons.svg"}:
             raise web.HTTPNotFound()
         return web.FileResponse(OWNER_STATIC_ROOT / asset, headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
 

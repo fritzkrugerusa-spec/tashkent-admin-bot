@@ -4,7 +4,7 @@ Date: 2026-10-26. Runtime: bundled Python 3.12. Tests use isolated SQLite files 
 
 ## Final automated gate
 
-- `python -m pytest -q --basetemp .pytest_tmp_owner_start_full`: **113 passed in 32.76s**.
+- `python -m pytest -q --basetemp .pytest_tmp_owner_design_final2`: **113 passed in 34.41s**.
 - `python -m compileall -q app scripts`: **PASS**.
 - `node --check app/miniapp/static/app-v2.js`: **PASS**.
 - `node --check app/miniapp/static/owner.js`: **PASS**.
@@ -31,7 +31,7 @@ Date: 2026-10-26. Runtime: bundled Python 3.12. Tests use isolated SQLite files 
 
 ## Browser/accessibility QA
 
-An isolated local preview with fixture data was opened in the in-app browser. Owner desktop overview, all ten navigation controls, Settings, Mini App home, report navigation/form and accessibility tree were inspected. Interactive controls had accessible names; heading hierarchy was corrected to track the active screen. Visual metric text no longer splits by letter. The available browser surface did not expose Chrome DevTools console/network/performance APIs, so those three checks remain unverified.
+An isolated local preview with fixture data was opened in the in-app browser. The redesigned Owner panel was inspected at narrow/mobile and desktop widths, including the overview line/bar charts, financial charts, all ten semantic navigation links, keyboard focus target, SVG icon rendering and mobile drawer open/close state. A horizontal overflow defect found during this pass was fixed and visually rechecked. The available browser surface did not expose Chrome DevTools console/network/performance APIs, so those three checks remain unverified.
 
 ## Backup/restore drill
 

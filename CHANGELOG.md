@@ -2,6 +2,9 @@
 
 ## 2.0 candidate — 2026-10-26
 
+- Owner Control Center полностью переоформлен в минималистичную адаптивную панель: собственный SVG-спрайт, desktop/sidebar и mobile/drawer навигация, safe-area, reduced-motion и touch-targets.
+- В Overview, API, Bot, Database, Google Sheets и Balance Integrity добавлены доступные SVG-графики с табличными альтернативами; графики используют только реальные агрегаты защищённых Owner API.
+- Owner API metrics теперь возвращает 12 пятиминутных интервалов запросов и ошибок за последний час без идентификаторов пользователей и PII.
 - В ответе на `/start` для Telegram ID из `OWNER_TELEGRAM_IDS` добавлена отдельная Web App-кнопка `👑 ПАНЕЛЬ ВЛАДЕЛЬЦА`; обычным пользователям она не показывается.
 - На Render HTTP-сервер по умолчанию слушает `0.0.0.0`, даже если существующий сервис не импортировал `HOST` из Blueprint.
 - Исправлена сборка `python -m pip install .`: setuptools теперь явно обнаруживает только `app*`, а каталог `migrations` исключён из Python distribution.
