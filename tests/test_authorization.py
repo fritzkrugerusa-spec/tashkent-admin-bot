@@ -2,6 +2,7 @@ import pytest
 
 from app.config import Settings
 from app.handlers.common import current_leader
+from app.handlers.access import owner_dashboard_url_for
 from app.models import Administrator
 
 
@@ -36,3 +37,26 @@ async def test_current_leader_rejects_regular_admin():
     settings = Settings.model_construct(administration_roles="Руководитель")
 
     assert await current_leader(101, sheets, settings) is None
+
+
+def test_owner_dashboard_link_is_only_created_for_configured_owner():
+    settings = Settings.model_construct(
+        mini_app_enabled=True,
+        mini_app_url="https://example.com/app",
+        enable_owner_dashboard=True,
+        owner_telegram_ids="42, invalid, -7",
+    )
+
+    assert owner_dashboard_url_for(settings, 42) == "https://example.com/owner"
+    assert owner_dashboard_url_for(settings, 43) is None
+
+
+def test_owner_dashboard_link_is_hidden_when_dashboard_is_disabled():
+    settings = Settings.model_construct(
+        mini_app_enabled=True,
+        mini_app_url="https://example.com/app",
+        enable_owner_dashboard=False,
+        owner_telegram_ids="42",
+    )
+
+    assert owner_dashboard_url_for(settings, 42) is None

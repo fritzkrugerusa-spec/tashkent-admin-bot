@@ -100,15 +100,7 @@ def _error(request: web.Request, code: str, message: str, status: int) -> web.Re
 
 
 def _owner_ids(settings: Settings) -> frozenset[int]:
-    result: set[int] = set()
-    for raw in settings.owner_telegram_ids.split(","):
-        try:
-            value = int(raw.strip())
-        except (TypeError, ValueError):
-            continue
-        if value > 0:
-            result.add(value)
-    return frozenset(result)
+    return settings.owner_ids
 
 
 def _digest(value: str) -> str:

@@ -1,6 +1,6 @@
 from functools import cached_property
 from ipaddress import ip_address
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlunsplit
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -57,6 +57,25 @@ class Settings(BaseSettings):
     @property
     def mini_app_is_configured(self) -> bool:
         return self.mini_app_enabled and self.mini_app_url_is_safe
+
+    @cached_property
+    def owner_ids(self) -> frozenset[int]:
+        result: set[int] = set()
+        for raw in self.owner_telegram_ids.split(","):
+            try:
+                value = int(raw.strip())
+            except (TypeError, ValueError):
+                continue
+            if value > 0:
+                result.add(value)
+        return frozenset(result)
+
+    @cached_property
+    def owner_dashboard_public_url(self) -> str:
+        if not self.mini_app_url_is_safe:
+            return ""
+        parsed = urlsplit(self.mini_app_public_url)
+        return urlunsplit((parsed.scheme, parsed.netloc, "/owner", "", ""))
 
     @cached_property
     def leadership_roles(self) -> frozenset[str]:

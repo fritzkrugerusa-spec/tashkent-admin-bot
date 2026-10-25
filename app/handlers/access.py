@@ -21,6 +21,17 @@ from ..keyboards import (
 router = Router()
 
 
+def owner_dashboard_url_for(settings: Settings, telegram_user_id: int | None) -> str | None:
+    if (
+        telegram_user_id is None
+        or not settings.enable_owner_dashboard
+        or not settings.mini_app_is_configured
+        or telegram_user_id not in settings.owner_ids
+    ):
+        return None
+    return settings.owner_dashboard_public_url
+
+
 @router.message(CommandStart())
 async def start(message: Message, state: FSMContext, settings: Settings) -> None:
     await state.clear()
@@ -31,10 +42,15 @@ async def start(message: Message, state: FSMContext, settings: Settings) -> None
     with suppress(TelegramAPIError):
         await keyboard_cleanup.delete()
     if settings.mini_app_is_configured:
+        telegram_user_id = message.from_user.id if message.from_user is not None else None
+        owner_url = owner_dashboard_url_for(settings, telegram_user_id)
         await message.answer(
             "<b>Панель администрации сервера TASHKENT</b>\n\n"
             "Нажмите кнопку ниже. Доступ к данным приложение проверит автоматически.",
-            reply_markup=mini_app_launch_keyboard(settings.mini_app_public_url),
+            reply_markup=mini_app_launch_keyboard(
+                settings.mini_app_public_url,
+                owner_url=owner_url,
+            ),
             parse_mode="HTML",
         )
         return

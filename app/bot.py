@@ -99,6 +99,13 @@ def parse_keep_alive_interval(raw_value: str | None) -> int:
     return max(MIN_KEEP_ALIVE_INTERVAL, min(interval, MAX_KEEP_ALIVE_INTERVAL))
 
 
+def resolve_bind_host(raw_host: str | None, *, is_render: bool) -> str:
+    configured = (raw_host or "").strip()
+    if configured:
+        return configured
+    return "0.0.0.0" if is_render else "127.0.0.1"
+
+
 async def health_check(_request: web.Request) -> web.Response:
     return web.Response(text="OK", content_type="text/plain")
 
@@ -200,7 +207,10 @@ async def main() -> None:
     runner = web.AppRunner(web_app)
     await runner.setup()
     port = int(os.environ.get("PORT", "10000"))
-    bind_host = os.environ.get("HOST", "127.0.0.1").strip() or "127.0.0.1"
+    bind_host = resolve_bind_host(
+        os.environ.get("HOST"),
+        is_render=bool(os.environ.get("RENDER")),
+    )
     site = web.TCPSite(runner, host=bind_host, port=port)
     await site.start()
     logger.info("HTTP health-сервер запущен на %s:%s", bind_host, port)

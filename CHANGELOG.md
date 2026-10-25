@@ -2,6 +2,8 @@
 
 ## 2.0 candidate — 2026-10-26
 
+- В ответе на `/start` для Telegram ID из `OWNER_TELEGRAM_IDS` добавлена отдельная Web App-кнопка `👑 ПАНЕЛЬ ВЛАДЕЛЬЦА`; обычным пользователям она не показывается.
+- На Render HTTP-сервер по умолчанию слушает `0.0.0.0`, даже если существующий сервис не импортировал `HOST` из Blueprint.
 - Исправлена сборка `python -m pip install .`: setuptools теперь явно обнаруживает только `app*`, а каталог `migrations` исключён из Python distribution.
 - Static-файлы Mini App и Owner Control Panel включены в wheel как package data.
 - Render runtime закреплён на Python 3.12.14; основной build продолжает использовать воспроизводимый `requirements.lock`.

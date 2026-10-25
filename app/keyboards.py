@@ -13,15 +13,28 @@ BTN_REVIEW = "🔎 Проверить статистику"
 BTN_BROADCAST = "Вызов администрации"
 BTN_CHANGE_POSITION = "Изменить должность"
 BTN_OPEN_APP = "ADMIN BOT"
+BTN_OPEN_OWNER = "👑 ПАНЕЛЬ ВЛАДЕЛЬЦА"
 
-def mini_app_launch_keyboard(mini_app_url: str) -> InlineKeyboardMarkup:
+def mini_app_launch_keyboard(
+    mini_app_url: str,
+    *,
+    owner_url: str | None = None,
+) -> InlineKeyboardMarkup:
     """Launch via InlineKeyboardButton so Telegram supplies signed initData."""
-    return InlineKeyboardMarkup(inline_keyboard=[[
+    rows = [[
         InlineKeyboardButton(
             text=BTN_OPEN_APP,
             web_app=WebAppInfo(url=mini_app_url),
         )
-    ]])
+    ]]
+    if owner_url:
+        rows.append([
+            InlineKeyboardButton(
+                text=BTN_OPEN_OWNER,
+                web_app=WebAppInfo(url=owner_url),
+            )
+        ])
+    return InlineKeyboardMarkup(inline_keyboard=rows)
 
 
 def grant_button(report_id: int) -> InlineKeyboardMarkup:

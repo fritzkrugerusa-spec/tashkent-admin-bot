@@ -4,7 +4,7 @@ Date: 2026-10-26. Runtime: bundled Python 3.12. Tests use isolated SQLite files 
 
 ## Final automated gate
 
-- `python -m pytest -q --basetemp .pytest_tmp_render_build_fix`: **109 passed in 22.18s**.
+- `python -m pytest -q --basetemp .pytest_tmp_owner_start_full`: **113 passed in 32.76s**.
 - `python -m compileall -q app scripts`: **PASS**.
 - `node --check app/miniapp/static/app-v2.js`: **PASS**.
 - `node --check app/miniapp/static/owner.js`: **PASS**.
@@ -26,6 +26,7 @@ Date: 2026-10-26. Runtime: bundled Python 3.12. Tests use isolated SQLite files 
 - Telemetry and backup/restore: targeted **11 passed**, full **106 passed**.
 - Report approve/reject and review fixes: targeted **8 passed**, final full **107 passed**.
 - Render packaging regression: RED confirmed two failures before configuration (`setuptools` discovery missing and `.python-version` absent); GREEN **5 passed**, final full **109 passed**.
+- Owner `/start` link and Render bind regression: RED confirmed three missing interfaces; targeted **12 passed**, final full **113 passed**.
 - CSRF mutation experiment: intentionally adding POST to the safe-method set made the normal-session write test fail (201 instead of expected 403); source was restored and the final suite passed. This confirms the regression test detects loss of CSRF enforcement.
 
 ## Browser/accessibility QA
