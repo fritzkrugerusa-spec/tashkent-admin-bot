@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <title>TASHKENT Admin Manager</title>
+  <link rel="stylesheet" href="/app/assets/app.css?v=8">
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+  <script type="module" src="/app/assets/app-v2.js?v=8"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="icon-button" type="button" data-close aria-label="Закрыть приложение"><svg class="icon"><use href="/app/assets/icons.svg#x"></use></svg></button>
+      <div class="brand">
+        <strong>TASHKENT ADMIN MANAGER</strong>
+        <span>BLACK RUSSIA · СЕРВЕР 92</span>
+      </div>
+      <span class="topbar-spacer" aria-hidden="true"></span>
+    </header>
+    <div class="environment-bar">
+      <span>ЗАЩИЩЁННЫЙ ДОСТУП</span>
+      <span data-role-label>СЕРВЕР 92</span>
+    </div>
+
+    <main id="main-content">
+      <h1 class="sr-only" data-page-title>Проверка доступа</h1>
+      <section class="screen loading-screen" data-screen="loading" aria-labelledby="loading-title">
+        <div class="access-visual" aria-hidden="true"><span class="access-ring"></span><span class="access-ring"></span><div class="state-mark state-mark--secure"><svg class="icon"><use href="/app/assets/icons.svg#shield-check"></use></svg></div></div>
+        <h2 id="loading-title">TASHKENT</h2>
+        <p class="state-kicker">ADMIN MANAGER</p>
+        <p class="muted">Внутренняя система · СЕРВЕР 92</p>
+        <div class="progress" aria-hidden="true"><span></span></div>
+        <p class="state-message" role="status" aria-live="polite">Проверяем ваш доступ…</p>
+        <p class="muted state-detail">Получаем роль и данные сотрудника через Telegram</p>
+      </section>
+
+      <section class="screen access-screen" data-screen="denied" hidden>
+        <div class="state-mark state-mark--danger" aria-hidden="true"><svg class="icon"><use href="/app/assets/icons.svg#lock"></use></svg></div>
+        <h2>Доступ не выдан</h2>
+        <p class="lead">Ваш Telegram не привязан к составу администрации сервера 92.</p>
+        <div class="detail-card">
+          <span>Telegram</span><strong data-denied-user>Не определён</strong>
+          <span>Статус</span><strong class="danger-text">Не в составе</strong>
+        </div>
+        <p class="muted">Если вы уже назначены на должность, попросите руководство привязать ваш аккаунт.</p>
+        <button class="primary-button" type="button" data-contact>Связаться с руководством</button>
+        <button class="secondary-button" type="button" data-retry>Проверить доступ ещё раз</button>
+      </section>
+
+      <section class="screen access-screen" data-screen="error" hidden>
+        <div class="state-mark state-mark--danger" aria-hidden="true"><svg class="icon"><use href="/app/assets/icons.svg#alert"></use></svg></div>
+        <h2>Не удалось загрузить данные</h2>
+        <p class="lead" data-error-message>Проверьте подключение и попробуйте ещё раз.</p>
+        <button class="primary-button" type="button" data-retry>Повторить</button>
+      </section>
+
+      <section class="screen home-screen" data-screen="home" hidden>
+        <p class="date-label" data-current-date></p>
+        <div class="heading-row">
+          <h2 data-greeting>Добро пожаловать</h2>
+          <button class="icon-button notification-button" type="button" data-notifications-open aria-label="Открыть уведомления"><svg class="icon"><use href="/app/assets/icons.svg#bell"></use></svg><span class="notification-badge" data-notification-badge hidden>0</span></button>
+        </div>
+        <article class="profile-card">
+          <div class="avatar" data-avatar aria-hidden="true">A</div>
+          <div class="profile-copy"><strong data-display-name></strong><span data-position></span></div>
+          <span class="online-badge">Доступ подтверждён</span>
+          <div class="balance"><span>Баланс админ-баллов</span><strong data-points>0 АБ</strong></div>
+        </article>
+        <div class="section-heading"><h3>Управление сменой</h3><span>Данные обновляются автоматически</span></div>
+        <div class="action-card">
+          <button type="button" data-action="report"><span class="action-icon"><svg class="icon"><use href="/app/assets/icons.svg#clipboard"></use></svg></span><span><strong>Отчёт о ситуации</strong><small>Передайте руководству актуальные данные сервера</small></span><svg class="icon chevron"><use href="/app/assets/icons.svg#chevron-right"></use></svg></button>
+          <button type="button" data-action="stats"><span class="action-icon"><svg class="icon"><use href="/app/assets/icons.svg#chart"></use></svg></span><span><strong>Моя статистика</strong><small>Посмотрите показатели, взыскания и баланс</small></span><svg class="icon chevron"><use href="/app/assets/icons.svg#chevron-right"></use></svg></button>
+          <button type="button" data-action="leadership" data-leadership-action hidden><span class="action-icon"><svg class="icon"><use href="/app/assets/icons.svg#shield"></use></svg></span><span><strong>Панель руководства</strong><small>Статистика состава, вызовы и назначения</small></span><svg class="icon chevron"><use href="/app/assets/icons.svg#chevron-right"></use></svg></button>
+        </div>
+        <p class="activity-note"><svg class="icon" aria-hidden="true"><use href="/app/assets/icons.svg#circle-check"></use></svg><span data-activity>Профиль синхронизирован с таблицей администрации</span></p>
+      </section>
+
+      <section class="screen" data-screen="stats" hidden>
+        <div class="page-heading"><button class="back-button" data-back type="button" aria-label="Назад"><svg class="icon"><use href="/app/assets/icons.svg#arrow-left"></use></svg></button><div><h2>Моя статистика</h2><p data-stats-subtitle></p></div></div>
+        <div class="detail-card stats-card" data-stats-list></div>
+      </section>
+
+      <section class="screen" data-screen="report" hidden>
+        <div class="page-heading"><button class="back-button" data-back type="button" aria-label="Назад"><svg class="icon"><use href="/app/assets/icons.svg#arrow-left"></use></svg></button><div><h2>Отчёт о ситуации</h2><p>Укажите состав в сети — отчёт уйдёт руководству</p></div></div>
+        <form class="form-card" data-report-form>
+          <label>Администраторов онлайн<input name="adminsOnline" type="number" min="0" max="10000" required inputmode="numeric"></label>
+          <label>Хелперов онлайн<input name="helpersOnline" type="number" min="0" max="10000" required inputmode="numeric"></label>
+          <label>Лидеров онлайн<input name="leadersOnline" type="number" min="0" max="10000" required inputmode="numeric"></label>
+          <button class="primary-button" type="submit"><svg class="icon"><use href="/app/assets/icons.svg#send"></use></svg><span>Отправить отчёт</span></button>
+        </form>
+      </section>
+
+      <section class="screen" data-screen="staff" hidden>
+        <div class="page-heading"><div><h2>Состав администрации</h2><p data-staff-count></p></div></div>
+        <label class="search-field">Поиск сотрудника<input type="search" data-staff-search placeholder="Никнейм или должность"></label>
+        <div class="list-card" data-staff-list></div>
+      </section>
+
+      <section class="screen" data-screen="store" hidden>
+        <div class="page-heading"><div><h2>Магазин наград</h2><p>Привилегии за вашу работу на сервере</p></div></div>
+        <article class="store-wallet"><span>Доступно для покупок</span><strong data-store-balance></strong><small>Админ-баллы не являются игровой валютой</small></article>
+        <div class="product-list" data-product-list></div>
+      </section>
+
+      <section class="screen" data-screen="notifications" hidden>
+        <div class="page-heading"><button class="back-button" data-back type="button" aria-label="Назад"><svg class="icon"><use href="/app/assets/icons.svg#arrow-left"></use></svg></button><div><h2>Уведомления</h2><p>Вызовы, покупки и решения руководства</p></div></div>
+        <div class="notification-list" data-notification-list></div>
+      </section>
+
+      <section class="screen" data-screen="leadership" hidden>
+        <div class="page-heading"><button class="back-button" data-back type="button" aria-label="Назад"><svg class="icon"><use href="/app/assets/icons.svg#arrow-left"></use></svg></button><div><h2>Панель руководства</h2><p>Управление составом сервера 92</p></div></div>
+        <div class="management-tabs" role="tablist">
+          <button class="active" data-management-tab="review" type="button">Статистика</button>
+          <button data-management-tab="broadcast" type="button">Вызов</button>
+          <button data-management-tab="position" type="button" data-position-tab>Должность</button>
+        </div>
+        <section data-management-panel="review">
+          <label class="search-field">Найти администратора<input type="search" data-review-search placeholder="Введите игровой ник"></label>
+          <div class="admin-picker" data-review-picker></div>
+          <div class="detail-card stats-card" data-review-stats></div>
+        </section>
+        <section data-management-panel="broadcast" hidden>
+          <form class="form-card" data-broadcast-form>
+            <label>Сообщение администрации<textarea name="message" minlength="5" maxlength="3000" required placeholder="Причина и время сбора"></textarea></label>
+            <button class="primary-button" type="submit"><svg class="icon"><use href="/app/assets/icons.svg#megaphone"></use></svg><span>Отправить всему составу</span></button>
+          </form>
+        </section>
+        <section data-management-panel="position" hidden>
+          <div class="permission-note" data-position-locked hidden><svg class="icon"><use href="/app/assets/icons.svg#lock"></use></svg><div><strong>Только для главного администратора</strong><p>Ваша должность позволяет просматривать панель руководства, но не изменять назначения.</p></div></div>
+          <form class="form-card" data-position-form>
+            <label>Сотрудник<select name="staffId" data-position-staff required></select></label>
+            <label>Новая должность<select name="newPosition" data-position-list required></select></label>
+            <label>Основание<textarea name="reason" minlength="5" maxlength="500" required></textarea></label>
+            <button class="primary-button" type="submit"><svg class="icon"><use href="/app/assets/icons.svg#user-cog"></use></svg><span>Сохранить назначение</span></button>
+          </form>
+        </section>
+      </section>
+
+      <section class="screen access-screen" data-screen="success" hidden>
+        <div class="state-mark state-mark--success" aria-hidden="true"><svg class="icon"><use href="/app/assets/icons.svg#circle-check"></use></svg></div>
+        <h2 data-success-title>Готово</h2>
+        <p class="lead" data-success-message></p>
+        <div class="detail-card operation-receipt" data-success-details></div>
+        <button class="primary-button" type="button" data-success-home>На главную</button>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Основная навигация" hidden>
+      <button class="active" data-nav="home" type="button" aria-current="page"><svg class="icon"><use href="/app/assets/icons.svg#home"></use></svg><span>Главная</span></button>
+      <button data-nav="stats" type="button"><svg class="icon"><use href="/app/assets/icons.svg#chart"></use></svg><span>Статистика</span></button>
+      <button data-nav="report" type="button"><svg class="icon"><use href="/app/assets/icons.svg#clipboard"></use></svg><span>Отчёт</span></button>
+      <button data-nav="staff" type="button"><svg class="icon"><use href="/app/assets/icons.svg#users"></use></svg><span>Состав</span></button>
+      <button data-nav="store" type="button"><svg class="icon"><use href="/app/assets/icons.svg#shopping-bag"></use></svg><span>Магазин</span></button>
+    </nav>
+
+    <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+    <div class="modal-backdrop" data-confirm-modal hidden>
+      <section class="confirm-sheet" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+        <div class="confirm-icon"><svg class="icon"><use href="/app/assets/icons.svg#shield-check"></use></svg></div>
+        <h2 id="confirm-title">Подтвердите действие</h2>
+        <p data-confirm-message></p>
+        <div class="confirm-actions"><button class="secondary-button" type="button" data-confirm-cancel>Отмена</button><button class="primary-button" type="button" data-confirm-ok>Подтвердить</button></div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

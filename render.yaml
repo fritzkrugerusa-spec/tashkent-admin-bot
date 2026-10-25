@@ -1,0 +1,59 @@
+services:
+  - type: web
+    name: sso-bot-admin62-2
+    runtime: python
+    plan: free
+    buildCommand: python -m pip install --requirement requirements.lock
+    startCommand: python -m app.bot
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: HOST
+        value: 0.0.0.0
+      - key: GOOGLE_SERVICE_ACCOUNT_FILE
+        value: /etc/secrets/service-account.json
+      - key: GOOGLE_SPREADSHEET_ID
+        sync: false
+      - key: ADMIN_WORKSHEET
+        value: Администрация
+      - key: STORE_WORKSHEET
+        value: Магазин
+      - key: REPORT_CHAT_ID
+        sync: false
+      - key: REPORT_THREAD_ID
+        sync: false
+      - key: PURCHASE_THREAD_ID
+        sync: false
+      - key: REPORT_POINTS
+        value: "1"
+      - key: DATABASE_PATH
+        value: bot.sqlite3
+      - key: ADMINISTRATION_ROLES
+        value: Главный Администратор,Основной зам. главного администратора,Заместитель главного администратора
+      - key: STAFF_POSITIONS
+        sync: false
+      - key: MINI_APP_ENABLED
+        value: "true"
+      - key: MINI_APP_URL
+        value: https://sso-bot-admin62-2.onrender.com/app
+      - key: MINI_APP_AUTH_MAX_AGE_SECONDS
+        value: "600"
+      - key: KEEP_ALIVE_INTERVAL_SECONDS
+        value: "600"
+      - key: ENABLE_REST_API_V1
+        value: "true"
+      - key: ENABLE_NEW_AUTH
+        value: "true"
+      - key: ENABLE_OWNER_DASHBOARD
+        value: "true"
+      - key: ENABLE_OUTBOX_WORKER
+        value: "true"
+      - key: ENABLE_NEW_WALLET
+        value: "false"
+      - key: ENABLE_NEW_GOOGLE_SYNC
+        value: "false"
+      - key: OWNER_TELEGRAM_IDS
+        sync: false
+      - key: OWNER_TOTP_SECRETS_JSON
+        sync: false

@@ -1,0 +1,8 @@
+.env
+*.sqlite3
+service-account*.json
+__pycache__/
+.pytest_cache/
+.venv/
+.audit-tools/
+.pytest_tmp*/
