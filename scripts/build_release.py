@@ -10,11 +10,14 @@ OUTPUT = ROOT.parent / "TASHKENT_ADMIN_MANAGER_V2_SECURE.zip"
 EXCLUDED_PARTS = {".git", ".audit-tools", ".pytest_cache", ".venv", "__pycache__"}
 EXCLUDED_SUFFIXES = {".pyc", ".pyo", ".sqlite", ".sqlite3", ".db", ".log", ".zip"}
 REQUIRED = {
+    ".python-version",
     "app/api/v1.py",
     "app/workers/outbox.py",
     "docs/FINAL_REPORT.md",
     "docs/TEST_RESULTS.md",
     "requirements.lock",
+    "pyproject.toml",
+    "render.yaml",
     "sbom.cdx.json",
     ".github/workflows/quality.yml",
 }

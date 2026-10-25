@@ -11,6 +11,7 @@ Date: 2026-10-26. This report records verified local work; it is not a productio
 - SQLite is the target financial source of truth: non-negative wallets, immutable transactions, purchase/report events, one decision per report and atomic outbox creation. External Telegram/Sheets work is handled by a bounded retry worker. Role and point synchronization use compare-and-set behavior.
 - Process-local bot and HTTP telemetry, Sheets diagnostics and safe Render environment metadata are visible in Owner Panel. Unavailable durable/multi-instance metrics are not fabricated.
 - Production and dev lockfiles, CycloneDX SBOM, GitHub quality workflow, custom SAST, Bandit and pip-audit gates were added.
+- Python packaging now explicitly includes only `app*`, carries Mini App static assets, excludes SQL migrations from package discovery and supports both locked Render installation and `pip install .`. Render Python is pinned to 3.12.14.
 - Local SQLite backup/restore drill verifies integrity and table row counts and refuses overwrite/same-file targets.
 - Server 92, sessions, CSRF, replay, IDOR ownership, wallet races, report lifecycle, outbox, reconciliation, backup and Owner flows have regression coverage.
 

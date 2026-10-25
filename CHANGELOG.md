@@ -1,5 +1,12 @@
 # История изменений
 
+## 2.0 candidate — 2026-10-26
+
+- Исправлена сборка `python -m pip install .`: setuptools теперь явно обнаруживает только `app*`, а каталог `migrations` исключён из Python distribution.
+- Static-файлы Mini App и Owner Control Panel включены в wheel как package data.
+- Render runtime закреплён на Python 3.12.14; основной build продолжает использовать воспроизводимый `requirements.lock`.
+- Добавлены regression-тесты packaging/Render-конфигурации и обязательная проверка этих файлов при создании release-архива.
+
 ## 2.0 candidate — 2026-10-25
 
 - Expanded protected Owner Control Center with responsive navigation, source-aware status cards and bounded API/database telemetry.

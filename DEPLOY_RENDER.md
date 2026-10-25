@@ -32,6 +32,7 @@ git push
 В Render откройте **New → Web Service**, подключите репозиторий и укажите:
 
 - Runtime: `Python`
+- Python Version: `3.12.14` (также закреплена в `.python-version` и `render.yaml`)
 - Build Command: `python -m pip install --requirement requirements.lock`
 - Start Command: `python -m app.bot`
 - Health Check Path: `/health`
@@ -44,6 +45,7 @@ git push
 Откройте **Service → Environment** и добавьте:
 
 ```env
+PYTHON_VERSION=3.12.14
 BOT_TOKEN=токен_из_BotFather
 GOOGLE_SERVICE_ACCOUNT_FILE=/etc/secrets/service-account.json
 GOOGLE_SPREADSHEET_ID=id_таблицы_между_d_и_edit_в_ссылке
@@ -75,6 +77,8 @@ ENABLE_NEW_GOOGLE_SYNC=false
 Если имя сервиса изменится, обязательно замените `MINI_APP_URL` на настоящий адрес сервиса с окончанием `/app`.
 
 `PORT` добавлять не нужно: Render создаёт его автоматически.
+
+Если в логе по-прежнему видны Python `3.14.x` или Build Command `python -m pip install .`, Render собирает старую конфигурацию. Сначала убедитесь, что сервис использует последний commit из нужной ветки. Команда `pip install .` также поддерживается: `pyproject.toml` явно включает только пакет `app` и не пытается упаковать каталог SQL-миграций как Python-пакет.
 
 ## 5. Ключ Google как Secret File
 
